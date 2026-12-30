@@ -8,7 +8,7 @@ const fresh = () => ({ stars: {}, tips: 3, best: {}, clears: 0, set: {} });
 let save = fresh();
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
-const opt = Object.assign({ strength: 1, slams: 3, slamAt: 0, hold: 0, show: 0, amount: 1, heavy: 0 }, save.set);
+const opt = Object.assign({ strength: 1, slams: 3, slamAt: 0, hold: 0, show: 0, amount: 1, heavy: 0, pace: 1 }, save.set);
 const addTips = n => { save.tips = Math.max(0, Math.min(9, save.tips + n)); store(); };
 
 /* ---------- haptics: [on ms, strength 1-255, pause after] ---------- */
@@ -107,7 +107,7 @@ function settle() {
   }
 }
 const pileTop = () => Math.max(0, ...ps.filter(p => p.on === 't' && p !== drag?.p).map(p => p.top));
-const room = () => floor - gy - 6;
+const LINE = 14, room = () => floor - gy - LINE;   // the endless top line sits just under the seesaw
 
 let seq = 0;
 const mk = (d, i) => ({ d, i, lk: LOOK[d.look], on: 't', px: null, x: 180, y: 0, seq: ++seq });
@@ -124,13 +124,20 @@ async function startLevel(n, askBet = true) {
 }
 function begin() { slamDir = 0; shake = 0; hold = 0; lastTick = 0; faked = 0; busy = 0; done = false; drag = null; pick = null; ang = target(); vang = 0; hud(); }
 
-/* endless: calm and honest. Every number is the real weight, and equal weights are rare. */
+/* endless: honest numbers, on a clock. New weights drop in, each wait is shorter than the last, and touching the top line ends the run. */
+const DROP = { first: 9, each: 3, wait: 12, faster: .96, least: 1.5 };   // pieces, pieces, seconds, times, seconds
 function startEndless() {
-  runId++; mode = 'endless'; no = 'pile'; slams = 0; locked = {};
-  run = { clears: 0, score: 0 };
+  runId++; mode = 'endless'; no = 'timed'; slams = 0; locked = {};
+  run = { clears: 0, score: 0, drops: 0, wait: DROP.wait * opt.pace, next: DROP.wait * opt.pace };
   lv = { pieces: [], off: 0, slamAt: 15, hold: 1 }; st = newState(lv); ps = [];
-  begin(); addPile(9); ps.forEach((p, i) => { p.x = p.tx; p.y = p.ty - 300 - i * 30; });
-  show(null); hint(''); say('the numbers are real. make both sides equal.');
+  begin(); addPile(DROP.first); ps.forEach((p, i) => { p.x = p.tx; p.y = p.ty - 300 - i * 30; });
+  show(null); hint(''); say('make both sides equal. more is coming.');
+}
+function clock(dt) {
+  if (mode !== 'endless' || busy || done) return;
+  const was = Math.ceil(run.next); run.next -= dt;
+  if (run.next <= 0) { run.drops++; run.wait = Math.max(DROP.least * opt.pace, run.wait * DROP.faster); run.next = run.wait; addPile(DROP.each); }
+  if (Math.ceil(run.next) !== was) hud();
 }
 function addPile(n) {
   // Numbers grow with the pile, so there is always a new one to deal. Only piling up far too much on one side slams.
@@ -140,10 +147,9 @@ function addPile(n) {
     lv.pieces.push(d); st.side.push('t'); st.g.push(w); const p = mk(d, i); p.y = -60; ps.push(p); p.want = Math.random() * 300; p.x = p.want + 20;
   }
   settle(); feel('land');
-  const top = pileTop();
-  if (top > room()) return endRun();
-  if (top > room() * .78) later(() => { feel('warn'); say('nearly full.'); }, 450);
+  if (!overLine() && pileTop() > room() * .78) later(() => { if (!done) { feel('warn'); say('nearly at the line.'); } }, 450);
 }
+function overLine() { if (mode !== 'endless' || done || pileTop() < room()) return false; endRun(); return true; }
 function removeOn() {   // balanced pieces vanish; indexes are rebuilt
   const keep = ps.filter(p => p.on === 't'), gone = ps.length - keep.length;
   ghosts = ps.filter(p => p.on !== 't').map(p => ({ ...p, t: 1 }));
@@ -154,12 +160,12 @@ let ghosts = [];
 function endlessClear() {
   const n = removeOn(), pts = n * n / 2 | 0;
   run.clears++; run.score += pts; feel('level'); say('plus ' + pts + '.'); hold = 0; lastTick = 0; busy = 1; hud();
-  later(() => { busy = 0; addPile(4 + Math.floor(run.clears / 6)); hud(); }, 420);
+  later(() => { busy = 0; if (!canBalance(ps.map(p => p.d.w))) run.next = Math.min(run.next, .6); hud(); }, 420);   // nothing left to solve: no waiting around
 }
 function endRun() {
   done = true; busy = 1; feel('over');
   const best = save.best[no] || 0, isBest = run.score > best; if (isBest) { save.best[no] = run.score; store(); }
-  later(() => card(`<h2>${isBest ? 'new best.' : 'the pile is full.'}</h2><p>score ${run.score}, ${run.clears} balances. ${isBest ? '' : `best is ${best}. ${best - run.score} short.`}</p><div class="row"><button data-a="again" class="on">one more</button><button data-a="menu">menu</button></div>`), 900);
+  later(() => card(`<h2>${isBest ? 'new best.' : 'it reached the line.'}</h2><p>score ${run.score}, ${run.clears} balances. ${isBest ? '' : `best is ${best}. ${best - run.score} short.`}</p><div class="row"><button data-a="again" class="on">one more</button><button data-a="menu">menu</button></div>`), 900);
 }
 
 /* seesaw */
@@ -187,13 +193,15 @@ function takeUp(p, x, y) {
   settle(); hold = 0; lastTick = 0;
 }
 function putDown(p, to) {
-  const dir = drag.dir, wt = weight(lv, st, p.i); drag = null; p.want = p.x - p.lk.w / 2; p.seq = ++seq;
+  const dir = drag.dir, was = drag.was, wt = weight(lv, st, p.i); if (done) to = 't';
+  if (mode === 'endless' && to !== 't' && ps.filter(q => q.on === to).reduce((n, q) => Math.max(n, q.top), 0) + p.lk.h > by - 110) { to = 't'; say('no room up there.'); }
+  drag = null; p.want = p.x - p.lk.w / 2; p.seq = ++seq;
   const r = drop(lv, st, p.i, to, (mode === 'level' && opt.slamAt) || lv.slamAt);
   if (r.slam) return doSlam(p, r.diff, to);
   p.on = to; p.in = null; if (to === 't') p.px = null;
   const twins = p.d.kind === 'twin' && to !== 't' && weight(lv, st, p.i) > 0 && !wt;
   feel(twins ? 'twins' : 'place'); if (twins) later(() => say('oh. they\'re close.'), 60);
-  afterMove(dir);
+  afterMove(dir); if (to === 't' && was !== 't') overLine();
 }
 const SLAMMED = ['bold.', 'the big one, was it.', 'it slipped. sure.', 'interesting. not smart.'];
 function doSlam(p, d, to) {
@@ -204,7 +212,7 @@ function doSlam(p, d, to) {
     if (out) { if (bet) lostBet(); const n = no; startLevel(n, false); say(`off by ${Math.abs(d)}. again.`); return; }
     p.on = 't'; p.in = null; p.px = null; p.want = 150; slamDir = 0; busy = 0; settle();
     if (lv.flips) { for (const k in locked) { locked[k] = locked[k] === 'L' ? 'R' : 'L'; st.side[k] = locked[k]; ps[k].on = locked[k]; ps[k].in = null; } settle(); later(() => { feel('flip'); say('it was not like this.'); }, 250); }
-    if (mode === 'endless') addPile(1);
+    if (mode === 'endless' && !overLine()) addPile(1);
   }, out ? 1000 : 620);
 }
 function lostBet() { bet = 0; addTips(-1); }
@@ -272,7 +280,7 @@ function card(h) { $('card').innerHTML = h; $('card').hidden = false; }
 function hud() {
   if (!mode) return;
   $('tipb').textContent = 'tips ' + save.tips; $('tipb').hidden = mode !== 'level';
-  $('info').innerHTML = mode === 'level' ? `<b>${lv.code}</b>${opt.slams ? `slams ${slams} of ${opt.slams}` : `slams ${slams}`}` : `<b>${run.score}</b>${run.clears} balances`;
+  $('info').innerHTML = mode === 'level' ? `<b>${lv.code}</b>${opt.slams ? `slams ${slams} of ${opt.slams}` : `slams ${slams}`}` : `<b>${run.score}</b>next drop in ${Math.max(1, Math.ceil(run.next))}`;
 }
 const plain = t => String(t).replace(/[&<>"]/g, c => '&#' + c.charCodeAt() + ';');
 const starsIn = w => w.levels.reduce((n, id) => n + (save.stars[id] || 0), 0);
@@ -280,7 +288,7 @@ function leave() { runId++; mode = null; drag = null; }
 function menu() {
   leave();
   $('worlds').innerHTML = cat.worlds.map((w, i) => `<button data-w="${i}"><i>${w.id}</i><span>${plain(w.name)}<small>${plain(w.line)}</small></span><span>${starsIn(w)} / ${w.levels.length * 3} ★</span></button>`).join('');
-  $('endless').innerHTML = `<button data-e="1"><i>∞</i><span>the pile<small>honest numbers. balance them before it fills up.</small></span><span>${save.best.pile || ''}</span></button>`;
+  $('endless').innerHTML = `<button data-e="1"><i>∞</i><span>the pile<small>honest numbers. they keep dropping, faster and faster. don't let them reach the line.</small></span><span>${save.best.timed || ''}</span></button>`;
   const k = ids.findIndex(id => !save.stars[id]); $('go').hidden = !ids.length; $('go').dataset.l = k < 0 ? 0 : k; $('go').textContent = k > 0 ? 'continue' : 'play';
 }
 async function worldPage() {
@@ -290,7 +298,7 @@ async function worldPage() {
   $('levels').innerHTML = ls.map((r, i) => `<button data-l="${first + i}"><i>${i + 1}</i><span>${r.error ? 'refused' : plain(r.level.name)}</span><span>${'★'.repeat(save.stars[w.levels[i]] || 0)}</span></button>`).join('');
 }
 const RULES = [['slams', 'slams allowed', { 3: '3', 5: '5', 0: 'no limit' }], ['slamAt', 'slams when off by', { 0: 'as the level says', 4: '4', 7: '7' }], ['hold', 'hold level for', { 0: 'as the level says', 1: '1 s', 2: '2 s' }],
-  ['amount', 'lean shows how much', { 1: 'yes', 0: 'no' }], ['show', 'show real weights', { 0: 'no', 1: 'yes' }], ['heavy', 'heavier pieces buzz more', { 0: 'no', 1: 'yes' }]];
+  ['amount', 'lean shows how much', { 1: 'yes', 0: 'no' }], ['show', 'show real weights', { 0: 'no', 1: 'yes' }], ['heavy', 'heavier pieces buzz more', { 0: 'no', 1: 'yes' }], ['pace', 'endless drops', { 1: 'normal', 1.4: 'slower', .7: 'faster' }]];
 function lab() {
   $('vibnote').textContent = window.Phone ? (window.Phone.can() ? 'Tap a name to feel it.' : 'This phone says it has no vibration motor.') : navigator.vibrate ? 'Tap a name to feel it. The Android app gives finer haptics than a browser.' : 'This browser can\'t vibrate. Use the Android app to test haptics.';
   $('strength').innerHTML = [[0, 'off'], [.6, 'soft'], [1, 'normal'], [1.6, 'strong']].map(([v, t]) => `<button data-o="strength" data-v="${v}" class="${opt.strength === v ? 'on' : ''}">${t}</button>`).join('');
@@ -356,6 +364,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.04, (now - last) / 1000); last = now;
   if (!mode) return;
+  clock(dt);
   const goal = slamDir ? slamDir * 19.5 : target(), k = slamDir ? 900 : 110, c = slamDir ? 34 : 13;
   vang += ((goal - ang) * k - vang * c) * dt; ang += vang * dt; if (Math.abs(ang) > 20) { ang = Math.sign(ang) * 20; vang *= -.25; }
   if (drag) { drag.p.x += (drag.x - drag.p.x) * Math.min(1, dt * 30); drag.p.y += (drag.y - 34 - drag.p.y) * Math.min(1, dt * 30); }
@@ -374,7 +383,10 @@ function frame(now) {
   if (shake) cx.translate((Math.random() - .5) * 9 * shake, (Math.random() - .5) * 9 * shake);
   if (drag) { const s = side(drag.x, drag.y - 34); if (s !== 't') { cx.fillStyle = '#141416'; cx.fillRect(s === 'L' ? 0 : 181, 108, 179, gy - 108); } }
   cx.fillStyle = '#55555c'; cx.fillRect(0, gy, 360, 2);
-  if (mode === 'endless') { const f = pileTop() / room(); if (f > .78) { cx.fillStyle = '#fff'; cx.fillRect(0, gy, 360, 2); } }
+  if (mode === 'endless') {   // the solid line runs out as the next drop gets close. The dashed one is the limit.
+    const w = 360 * Math.max(0, run.next / run.wait), near = pileTop() > room() * .78; cx.fillStyle = '#fff'; cx.fillRect(180 - w / 2, gy, w, 2);
+    cx.strokeStyle = near ? '#fff' : '#8C8C94'; cx.lineWidth = near ? 3 : 2; cx.setLineDash([8, 6]); cx.beginPath(); cx.moveTo(0, gy + LINE); cx.lineTo(360, gy + LINE); cx.stroke(); cx.setLineDash([]);
+  }
   cx.fillStyle = '#8C8C94'; cx.beginPath(); cx.moveTo(180, by); cx.lineTo(202, gy); cx.lineTo(158, gy); cx.fill();
   cx.save(); cx.translate(180, by); cx.rotate(ang * Math.PI / 180); cx.translate(-180, -by);
   cx.fillStyle = '#fff'; cx.fillRect(28, by - 4, 304, 7);
@@ -387,5 +399,5 @@ function frame(now) {
 }
 addEventListener('resize', size); size(); requestAnimationFrame(frame);
 getJson('levels/catalog.json').then(c => { cat = c; ids = c.worlds.flatMap(w => w.levels); show('menu'); }, e => { show('menu'); $('worlds').textContent = 'The level list did not load. ' + e.message; });
-window.__dw = { get s() { return { mode, no, id: lv?.id, best: save.best, slams, hold, busy, done, off: st?.off, side: st?.side, g: st?.g, diff: lv && diff(lv, st), ang, say: $('say').textContent, tips: save.tips, stars: save.stars, run: run && { score: run.score, clears: run.clears }, lastFeel, top: pileTop(), room: room(), ps: ps.map(p => { const [x, y] = p.on === 't' ? [p.x, p.y] : turn(p.x, p.y, ang); return { i: p.i, on: p.on, x, y, w: p.d.w, look: p.d.look }; }), by, gy }; } };
+window.__dw = { get s() { return { mode, no, id: lv?.id, best: save.best, slams, hold, busy, done, off: st?.off, side: st?.side, g: st?.g, diff: lv && diff(lv, st), ang, say: $('say').textContent, tips: save.tips, stars: save.stars, run: run && { score: run.score, clears: run.clears, drops: run.drops, wait: run.wait, next: run.next }, lastFeel, top: pileTop(), room: room(), ps: ps.map(p => { const [x, y] = p.on === 't' ? [p.x, p.y] : turn(p.x, p.y, ang); return { i: p.i, on: p.on, x, y, w: p.d.w, look: p.d.look }; }), by, gy }; } };
 }

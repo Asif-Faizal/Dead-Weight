@@ -32,6 +32,6 @@ const lvOf = id => R.readLevel(JSON.parse(fs.readFileSync(__dirname + `/../level
       for (let j = 0; j < Math.max(best.L.length, best.Q.length); j++) { if (best.L[j]) await drag(p, best.L[j].i, 'L'); if (best.Q[j]) await drag(p, best.Q[j].i, 'R'); }
       if (!await wait(p, z => z.done || z.run.clears > c, 2500)) for (const q of (await S(p)).ps.filter(q => q.on !== 't')) await drag(p, q.i, 't');
       await p.waitForTimeout(700); if (r === 2 && !big) await shot(p, 'endless'); }
-    const s = await S(p); console.log('endless', big ? 'sets of 5' : 'sets of 3', JSON.stringify(s.run), 'over', s.done, 'pile', s.top | 0, '/', s.room | 0, 'slams', s.slams, 'extra equal weights seen', same, ((Date.now() - t) / 1000 | 0) + 's'); });
+    const s = await S(p); console.log('endless', big ? 'sets of 5' : 'sets of 3', JSON.stringify(s.run), 'over', s.done, 'pile', s.top | 0, '/', s.room | 0, 'slams', s.slams, 'drops', s.run.drops, 'extra equal weights seen', same, ((Date.now() - t) / 1000 | 0) + 's'); });
   await Promise.all(process.argv[2] === 'endless' ? endless : [...worlds, ...endless]); console.log('page errors', errs); await b.close();
 })();
