@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w05_l07",
+  "world_id": 5,
+  "code": "5-07",
+  "name": "level-ish",
+  "mechanics": ["lying_labels", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "lean": 1,
+  "hint": "exactly one label lies.",
+  "pieces": [
+    { "shape": "pebble", "label": "5", "weight": 5 },
+    { "shape": "wedge", "label": "2", "weight": 2 },
+    { "shape": "tall", "label": "6", "weight": 6 },
+    { "shape": "slab", "label": "1", "weight": 1 },
+    { "shape": "crate", "label": "0", "weight": 7 }
+  ]
+}

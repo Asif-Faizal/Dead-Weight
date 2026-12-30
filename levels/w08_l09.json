@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w08_l09",
+  "world_id": 8,
+  "code": "8-09",
+  "name": "final notice",
+  "mechanics": ["lying_labels", "twins", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 7,
+  "lean": -3,
+  "slam_at": 6,
+  "pieces": [
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" },
+    { "shape": "block", "label": "2", "weight": 3 },
+    { "shape": "wedge", "label": "6", "weight": 7 },
+    { "shape": "slab", "label": "2", "weight": 5 },
+    { "label": "5", "weight": 5, "trick": "twin", "pair": "a" },
+    { "label": "5", "weight": 5, "trick": "twin", "pair": "a" },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" }
+  ]
+}

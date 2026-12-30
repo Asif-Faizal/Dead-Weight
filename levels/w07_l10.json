@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w07_l10",
+  "world_id": 7,
+  "code": "7-10",
+  "name": "double agent",
+  "mechanics": ["lying_labels", "crooked", "switches"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "lean": 1,
+  "switches": true,
+  "slam_at": 6,
+  "pieces": [
+    { "shape": "ring", "label": "0", "weight": 1 },
+    { "shape": "tall", "label": "9", "weight": 7 },
+    { "shape": "slab", "label": "6", "weight": 2 },
+    { "shape": "pebble", "label": "5", "weight": 6 },
+    { "shape": "wedge", "label": "8", "weight": 3 },
+    { "shape": "feather", "label": "0", "weight": 8 }
+  ]
+}

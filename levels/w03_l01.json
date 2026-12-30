@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w03_l01",
+  "world_id": 3,
+  "code": "3-01",
+  "name": "putting on weight",
+  "mechanics": ["grows"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 4,
+  "pieces": [
+    { "shape": "crate", "label": "3", "weight": 3 },
+    { "shape": "ball", "label": "4", "weight": 4 },
+    { "shape": "block", "label": "5", "weight": 5 },
+    { "shape": "pebble", "label": "1", "weight": 1, "trick": "grows", "max": 4 }
+  ]
+}

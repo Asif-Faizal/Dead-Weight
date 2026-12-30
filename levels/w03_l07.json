@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w03_l07",
+  "world_id": 3,
+  "code": "3-07",
+  "name": "two appetites",
+  "mechanics": ["grows"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "pieces": [
+    { "shape": "pebble", "label": "6", "weight": 6 },
+    { "shape": "ball", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "shape": "wedge", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "tall", "label": "2", "weight": 2 }
+  ]
+}

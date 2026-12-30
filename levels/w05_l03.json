@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w05_l03",
+  "world_id": 5,
+  "code": "5-03",
+  "name": "character building",
+  "mechanics": ["crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 4,
+  "lean": 2,
+  "pieces": [
+    { "shape": "ball", "label": "3", "weight": 3 },
+    { "shape": "cube", "label": "6", "weight": 6 },
+    { "shape": "slab", "label": "4", "weight": 4 },
+    { "shape": "pebble", "label": "1", "weight": 1 }
+  ]
+}

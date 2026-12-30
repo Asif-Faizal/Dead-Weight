@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w03_l06",
+  "world_id": 3,
+  "code": "3-06",
+  "name": "stop picking at it",
+  "mechanics": ["lying_labels", "grows"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "pieces": [
+    { "shape": "crate", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "shape": "block", "label": "2", "weight": 7 },
+    { "shape": "feather", "label": "1", "weight": 1 },
+    { "shape": "ball", "label": "3", "weight": 3 },
+    { "shape": "tall", "label": "7", "weight": 2 }
+  ]
+}

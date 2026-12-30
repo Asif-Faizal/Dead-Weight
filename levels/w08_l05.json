@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w08_l05",
+  "world_id": 8,
+  "code": "8-05",
+  "name": "exit interview",
+  "mechanics": ["lying_labels", "grows", "twins"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 8,
+  "pieces": [
+    { "shape": "cube", "label": "?", "weight": 5 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "ring", "label": "?", "weight": 2 },
+    { "shape": "feather", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "block", "label": "?", "weight": 3 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" }
+  ]
+}

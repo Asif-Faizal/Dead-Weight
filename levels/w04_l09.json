@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w04_l09",
+  "world_id": 4,
+  "code": "4-09",
+  "name": "see other people",
+  "mechanics": ["lying_labels", "twins"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "hint": "exactly one label lies.",
+  "pieces": [
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "label": "5", "weight": 5, "trick": "twin", "pair": "b" },
+    { "label": "5", "weight": 5, "trick": "twin", "pair": "b" },
+    { "shape": "wedge", "label": "0", "weight": 2 },
+    { "shape": "block", "label": "4", "weight": 4 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" }
+  ]
+}

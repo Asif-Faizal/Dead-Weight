@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w07_l12",
+  "world_id": 7,
+  "code": "7-12",
+  "name": "no hard feelings",
+  "mechanics": ["lying_labels", "twins", "crooked", "switches"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "fake_praise": true,
+  "lean": 2,
+  "switches": true,
+  "slam_at": 6,
+  "pieces": [
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "cube", "label": "3", "weight": 7 },
+    { "shape": "slab", "label": "3", "weight": 2 },
+    { "shape": "ball", "label": "1", "weight": 5 },
+    { "shape": "pebble", "label": "5", "weight": 4 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" }
+  ]
+}

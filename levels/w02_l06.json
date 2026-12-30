@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w02_l06",
+  "world_id": 2,
+  "code": "2-06",
+  "name": "copy, paste",
+  "mechanics": ["lying_labels"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "pieces": [
+    { "shape": "ring", "label": "4", "weight": 5 },
+    { "shape": "cube", "label": "4", "weight": 3 },
+    { "shape": "slab", "label": "4", "weight": 7 },
+    { "shape": "pebble", "label": "4", "weight": 1 },
+    { "shape": "block", "label": "4", "weight": 4 }
+  ]
+}

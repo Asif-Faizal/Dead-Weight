@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w06_l12",
+  "world_id": 6,
+  "code": "6-12",
+  "name": "taxi for six",
+  "mechanics": ["lying_labels", "grows", "twins", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "fake_praise": true,
+  "lean": -3,
+  "slam_at": 6,
+  "pieces": [
+    { "shape": "ball", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "shape": "feather", "label": "3", "weight": 2 },
+    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" },
+    { "shape": "block", "label": "2", "weight": 7 },
+    { "shape": "crate", "label": "4", "weight": 6 },
+    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" }
+  ]
+}

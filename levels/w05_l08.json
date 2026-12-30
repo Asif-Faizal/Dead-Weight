@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w05_l08",
+  "world_id": 5,
+  "code": "5-08",
+  "name": "old building",
+  "mechanics": ["lying_labels", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "lean": -3,
+  "pieces": [
+    { "shape": "wedge", "label": "5", "weight": 6 },
+    { "shape": "cube", "label": "5", "weight": 4 },
+    { "shape": "crate", "label": "6", "weight": 1 },
+    { "shape": "block", "label": "8", "weight": 7 },
+    { "shape": "tall", "label": "2", "weight": 3 }
+  ]
+}

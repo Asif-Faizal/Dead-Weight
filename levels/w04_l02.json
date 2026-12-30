@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w04_l02",
+  "world_id": 4,
+  "code": "4-02",
+  "name": "joined at the hip",
+  "mechanics": ["twins"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 4,
+  "pieces": [
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "wedge", "label": "6", "weight": 6 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "tall", "label": "2", "weight": 2 }
+  ]
+}

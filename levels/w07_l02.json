@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w07_l02",
+  "world_id": 7,
+  "code": "7-02",
+  "name": "mood swing",
+  "mechanics": ["crooked", "switches"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 3,
+  "lean": 2,
+  "switches": true,
+  "pieces": [
+    { "shape": "wedge", "label": "1", "weight": 1 },
+    { "shape": "feather", "label": "5", "weight": 5 },
+    { "shape": "tall", "label": "2", "weight": 2 }
+  ]
+}

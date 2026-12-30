@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w01_l11",
+  "world_id": 1,
+  "code": "1-11",
+  "name": "five easy pieces",
+  "mechanics": [],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "fake_praise": true,
+  "slam_at": 6,
+  "pieces": [
+    { "shape": "ball", "label": "1", "weight": 1 },
+    { "shape": "ring", "label": "5", "weight": 5 },
+    { "shape": "crate", "label": "8", "weight": 8 },
+    { "shape": "pebble", "label": "2", "weight": 2 },
+    { "shape": "feather", "label": "6", "weight": 6 }
+  ]
+}

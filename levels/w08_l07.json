@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w08_l07",
+  "world_id": 8,
+  "code": "8-07",
+  "name": "crowd control",
+  "mechanics": ["grows", "twins", "crooked", "switches"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 9,
+  "lean": 2,
+  "switches": true,
+  "slam_at": 6,
+  "pieces": [
+    { "shape": "wedge", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "tall", "label": "2", "weight": 2 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "ring", "label": "5", "weight": 5 },
+    { "shape": "feather", "label": "7", "weight": 7 },
+    { "shape": "cube", "label": "6", "weight": 6 }
+  ]
+}

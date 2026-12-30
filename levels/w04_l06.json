@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w04_l06",
+  "world_id": 4,
+  "code": "4-06",
+  "name": "double date",
+  "mechanics": ["twins"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "pieces": [
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "b" },
+    { "shape": "crate", "label": "5", "weight": 5 },
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "b" },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "ball", "label": "3", "weight": 3 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" }
+  ]
+}

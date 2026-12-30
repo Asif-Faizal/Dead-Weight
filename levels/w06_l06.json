@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w06_l06",
+  "world_id": 6,
+  "code": "6-06",
+  "name": "open bar",
+  "mechanics": ["lying_labels", "grows", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "lean": -2,
+  "pieces": [
+    { "shape": "wedge", "label": "7", "weight": 4 },
+    { "shape": "slab", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "shape": "pebble", "label": "8", "weight": 3 },
+    { "shape": "ring", "label": "6", "weight": 2 },
+    { "shape": "tall", "label": "6", "weight": 7 }
+  ]
+}

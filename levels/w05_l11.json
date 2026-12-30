@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w05_l11",
+  "world_id": 5,
+  "code": "5-11",
+  "name": "not to scale",
+  "mechanics": ["lying_labels", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "lean": -2,
+  "slam_at": 6,
+  "hint": "biggest number, smallest weight.",
+  "pieces": [
+    { "shape": "block", "label": "1", "weight": 8 },
+    { "shape": "slab", "label": "7", "weight": 2 },
+    { "shape": "ball", "label": "2", "weight": 7 },
+    { "shape": "ring", "label": "8", "weight": 1 },
+    { "shape": "wedge", "label": "5", "weight": 3 },
+    { "shape": "pebble", "label": "3", "weight": 5 }
+  ]
+}

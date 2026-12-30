@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w08_l10",
+  "world_id": 8,
+  "code": "8-10",
+  "name": "last straw",
+  "mechanics": ["lying_labels", "grows", "twins", "crooked", "switches"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 7,
+  "fake_praise": true,
+  "lean": 1,
+  "switches": true,
+  "slam_at": 6,
+  "pieces": [
+    { "shape": "block", "label": "2", "weight": 8 },
+    { "shape": "ball", "label": "4", "weight": 2 },
+    { "shape": "wedge", "label": "0", "weight": 6 },
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
+    { "shape": "tall", "label": "1", "weight": 5 },
+    { "shape": "slab", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" }
+  ]
+}

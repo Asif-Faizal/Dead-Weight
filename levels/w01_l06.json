@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w01_l06",
+  "world_id": 1,
+  "code": "1-06",
+  "name": "identity theft",
+  "mechanics": ["lying_labels"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 4,
+  "hint": "two labels are swapped.",
+  "pieces": [
+    { "shape": "feather", "label": "7", "weight": 1 },
+    { "shape": "ball", "label": "1", "weight": 7 },
+    { "shape": "cube", "label": "4", "weight": 4 },
+    { "shape": "crate", "label": "2", "weight": 2 }
+  ]
+}

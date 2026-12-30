@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w07_l06",
+  "world_id": 7,
+  "code": "7-06",
+  "name": "changed its mind",
+  "mechanics": ["lying_labels", "crooked", "switches"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "lean": 2,
+  "switches": true,
+  "hint": "exactly one label lies.",
+  "pieces": [
+    { "shape": "crate", "label": "1", "weight": 1 },
+    { "shape": "ring", "label": "2", "weight": 4 },
+    { "shape": "tall", "label": "6", "weight": 6 },
+    { "shape": "pebble", "label": "7", "weight": 7 },
+    { "shape": "ball", "label": "2", "weight": 2 }
+  ]
+}

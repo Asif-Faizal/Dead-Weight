@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w08_l02",
+  "world_id": 8,
+  "code": "8-02",
+  "name": "apology accepted",
+  "mechanics": ["lying_labels", "grows", "twins"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "slam_at": 4,
+  "pieces": [
+    { "shape": "tall", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "wedge", "label": "2", "weight": 1 },
+    { "shape": "pebble", "label": "1", "weight": 7 },
+    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" }
+  ]
+}

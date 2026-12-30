@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w03_l03",
+  "world_id": 3,
+  "code": "3-03",
+  "name": "just a snack",
+  "mechanics": ["grows"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 7,
+  "pieces": [
+    { "shape": "tall", "label": "1", "weight": 1, "trick": "grows", "max": 4 },
+    { "shape": "crate", "label": "2", "weight": 2 },
+    { "shape": "wedge", "label": "6", "weight": 6 },
+    { "shape": "block", "label": "3", "weight": 3 }
+  ]
+}

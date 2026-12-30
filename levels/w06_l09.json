@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w06_l09",
+  "world_id": 6,
+  "code": "6-09",
+  "name": "who invited them",
+  "mechanics": ["grows", "twins"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 8,
+  "pieces": [
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
+    { "shape": "wedge", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "shape": "slab", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
+    { "shape": "tall", "label": "6", "weight": 6 },
+    { "shape": "block", "label": "3", "weight": 3 }
+  ]
+}

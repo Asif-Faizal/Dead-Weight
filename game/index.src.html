@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dead Weight test version</title>
+<meta name="claude:search" content="A playable phone puzzle prototype about balancing pieces on a seesaw when their sizes and labels lie. The player drags pieces up from a pile, reads how the seesaw leans, spends tips and earns stars, or plays an endless mode. Black background with flat white and grey shapes. Also a balance scale or weighing logic game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!--FONTS-->
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <div id="hud"><button id="back">menu</button><div id="info"></div><button id="again">restart</button><button id="tipb">tips</button></div>
+  <div id="say" aria-live="polite"></div>
+  <div id="hint"></div>
+
+  <div class="page" id="menu">
+    <h1>dead weight</h1>
+    <p>Get every piece on the seesaw and keep it level. The seesaw never lies.</p>
+    <div class="row"><button id="go" class="on" hidden>play</button></div>
+    <div class="list" id="worlds"></div>
+    <h2>endless</h2>
+    <div class="list" id="endless" style="margin-top:10px"></div>
+    <h2>test bench</h2>
+    <div class="row"><button id="openlab">feel the haptics, change the rules</button></div>
+  </div>
+
+  <div class="page" id="world" hidden>
+    <h1 id="wname"></h1>
+    <p id="wline"></p>
+    <div class="list" id="levels"></div>
+    <div class="row" style="margin-top:18px"><button id="wback">all worlds</button></div>
+  </div>
+
+  <div class="page" id="lab" hidden>
+    <h1>test bench</h1>
+    <p id="vibnote"></p>
+    <h2>haptic strength</h2><div class="row" id="strength"></div>
+    <h2>feel each one</h2><div class="row" id="feel"></div>
+    <h2>rules</h2><div class="row" id="rules"></div>
+    <div class="row"><button id="moretips">give me 3 tips</button><button id="reset">wipe stars and scores</button></div>
+    <div class="row"><button id="closelab">back</button></div>
+  </div>
+
+  <div class="card" id="card" hidden></div>
+</div>
+<script>
+/*RULES*/
+</script>
+<script>
+/*GAME*/
+</script>
+</body>
+</html>

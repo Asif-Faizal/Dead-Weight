@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w08_l01",
+  "world_id": 8,
+  "code": "8-01",
+  "name": "crooked and growing",
+  "mechanics": ["lying_labels", "grows", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 4,
+  "lean": 2,
+  "fake_praise": true,
+  "pieces": [
+    { "shape": "ball", "label": "5", "weight": 2 },
+    { "shape": "crate", "label": "1", "weight": 5 },
+    { "shape": "pebble", "label": "3", "weight": 3 },
+    { "shape": "block", "label": "2", "weight": 1, "trick": "grows", "max": 4 }
+  ]
+}

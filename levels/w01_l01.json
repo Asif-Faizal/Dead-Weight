@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w01_l01",
+  "world_id": 1,
+  "code": "1-01",
+  "name": "honest, for once",
+  "mechanics": [],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 3,
+  "hint": "drag everything up. make it level.",
+  "pieces": [
+    { "shape": "crate", "label": "2", "weight": 2 },
+    { "shape": "ball", "label": "3", "weight": 3 },
+    { "shape": "block", "label": "5", "weight": 5 }
+  ]
+}

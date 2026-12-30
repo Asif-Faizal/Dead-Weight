@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w06_l07",
+  "world_id": 6,
+  "code": "6-07",
+  "name": "seating plan",
+  "mechanics": ["twins", "crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 6,
+  "lean": 2,
+  "pieces": [
+    { "shape": "crate", "label": "5", "weight": 5 },
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "b" },
+    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" },
+    { "shape": "block", "label": "1", "weight": 1 },
+    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" },
+    { "label": "3", "weight": 3, "trick": "twin", "pair": "b" }
+  ]
+}

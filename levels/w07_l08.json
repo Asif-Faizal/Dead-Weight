@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w07_l08",
+  "world_id": 7,
+  "code": "7-08",
+  "name": "wind direction",
+  "mechanics": ["lying_labels", "crooked", "switches"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "lean": 4,
+  "switches": true,
+  "pieces": [
+    { "shape": "block", "label": "1", "weight": 7 },
+    { "shape": "crate", "label": "8", "weight": 2 },
+    { "shape": "ring", "label": "8", "weight": 5 },
+    { "shape": "wedge", "label": "7", "weight": 6 },
+    { "shape": "feather", "label": "8", "weight": 4 }
+  ]
+}

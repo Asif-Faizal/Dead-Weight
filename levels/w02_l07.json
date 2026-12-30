@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w02_l07",
+  "world_id": 2,
+  "code": "2-07",
+  "name": "opposite week",
+  "mechanics": ["lying_labels"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 5,
+  "fake_praise": true,
+  "hint": "biggest number, smallest weight.",
+  "pieces": [
+    { "shape": "block", "label": "1", "weight": 7 },
+    { "shape": "pebble", "label": "3", "weight": 3 },
+    { "shape": "tall", "label": "7", "weight": 1 },
+    { "shape": "ball", "label": "5", "weight": 2 },
+    { "shape": "cube", "label": "2", "weight": 5 }
+  ]
+}

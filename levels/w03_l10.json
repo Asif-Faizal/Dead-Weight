@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w03_l10",
+  "world_id": 3,
+  "code": "3-10",
+  "name": "it was the scale",
+  "mechanics": ["lying_labels", "grows"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 7,
+  "pieces": [
+    { "shape": "wedge", "label": "?", "weight": 4 },
+    { "shape": "cube", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "pebble", "label": "?", "weight": 3 },
+    { "shape": "ring", "label": "?", "weight": 1 },
+    { "shape": "block", "label": "?", "weight": 6 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "level_id": "w05_l05",
+  "world_id": 5,
+  "code": "5-05",
+  "name": "the other left",
+  "mechanics": ["crooked"],
+  "objective": {
+    "type": "balance",
+    "hold": 3
+  },
+  "par": 4,
+  "lean": -2,
+  "pieces": [
+    { "shape": "ring", "label": "1", "weight": 1 },
+    { "shape": "crate", "label": "5", "weight": 5 },
+    { "shape": "slab", "label": "7", "weight": 7 },
+    { "shape": "pebble", "label": "3", "weight": 3 }
+  ]
+}
