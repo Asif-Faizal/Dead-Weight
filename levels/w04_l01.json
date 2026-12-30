@@ -1,22 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w04_l01",
   "world_id": 4,
   "code": "4-01",
-  "name": "better together",
-  "mechanics": ["lying_labels", "twins"],
+  "name": "joined at the hip",
+  "mechanics": ["twins"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 5,
-  "fake_praise": true,
+  "par": 3,
+  "hint": "the striped ones weigh nothing apart.",
   "pieces": [
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
-    { "shape": "pebble", "label": "6", "weight": 1 },
-    { "shape": "crate", "label": "1", "weight": 2 },
-    { "shape": "block", "label": "4", "weight": 5 }
+    { "shape": "block", "weight": 4 },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "weight": 2, "trick": "twin", "pair": "a" }
   ]
 }

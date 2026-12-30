@@ -1,23 +1,24 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w04_l08",
   "world_id": 4,
   "code": "4-08",
   "name": "it's complicated",
-  "mechanics": ["lying_labels", "twins"],
+  "mechanics": ["lying_sizes", "twins"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 6,
   "fake_praise": true,
+  "hint": "the ball and the tall one go together.",
   "pieces": [
-    { "shape": "crate", "label": "7", "weight": 3 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "shape": "slab", "label": "2", "weight": 7 },
-    { "shape": "cube", "label": "8", "weight": 4 },
-    { "shape": "ball", "label": "5", "weight": 2 }
+    { "shape": "ball", "weight": 1 },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "tall", "weight": 6 },
+    { "shape": "slab", "weight": 7 },
+    { "shape": "block", "weight": 4 }
   ]
 }

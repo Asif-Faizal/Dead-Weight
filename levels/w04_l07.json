@@ -1,21 +1,23 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w04_l07",
   "world_id": 4,
   "code": "4-07",
-  "name": "third wheel",
+  "name": "double date",
   "mechanics": ["twins"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 5,
+  "par": 6,
+  "hint": "one pair stays together. the other does not.",
   "pieces": [
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" },
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
-    { "shape": "cube", "label": "2", "weight": 2 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" },
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" }
+    { "shape": "ring", "weight": 6 },
+    { "weight": 3, "trick": "twin", "pair": "a" },
+    { "weight": 2, "trick": "twin", "pair": "b" },
+    { "weight": 2, "trick": "twin", "pair": "b" },
+    { "weight": 3, "trick": "twin", "pair": "a" },
+    { "shape": "pebble", "weight": 2 }
   ]
 }

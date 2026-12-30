@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w05_l01",
   "world_id": 5,
   "code": "5-01",
-  "name": "it was like this",
-  "mechanics": ["lying_labels", "crooked"],
+  "name": "slight lean",
+  "mechanics": ["crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 4,
-  "lean": 2,
+  "par": 3,
+  "lean": 1,
+  "hint": "it leans before you touch it. look at the notches.",
   "pieces": [
-    { "shape": "block", "label": "8", "weight": 1 },
-    { "shape": "crate", "label": "2", "weight": 3 },
-    { "shape": "ball", "label": "6", "weight": 2 },
-    { "shape": "feather", "label": "0", "weight": 4 }
+    { "shape": "block", "weight": 4 },
+    { "shape": "cube", "weight": 2 },
+    { "shape": "crate", "weight": 3 }
   ]
 }

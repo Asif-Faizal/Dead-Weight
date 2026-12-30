@@ -1,22 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w01_l08",
   "world_id": 1,
   "code": "1-08",
   "name": "bad apple",
-  "mechanics": ["lying_labels"],
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 5,
-  "hint": "exactly one label lies.",
+  "par": 4,
+  "hint": "the pebble is the heaviest.",
   "pieces": [
-    { "shape": "ring", "label": "3", "weight": 3 },
-    { "shape": "tall", "label": "2", "weight": 2 },
-    { "shape": "crate", "label": "6", "weight": 4 },
-    { "shape": "pebble", "label": "5", "weight": 5 },
-    { "shape": "cube", "label": "6", "weight": 6 }
+    { "shape": "pebble", "weight": 7 },
+    { "shape": "wedge", "weight": 1 },
+    { "shape": "cube", "weight": 4 },
+    { "shape": "slab", "weight": 2 }
   ]
 }

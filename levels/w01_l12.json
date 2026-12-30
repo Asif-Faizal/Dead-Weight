@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w01_l12",
   "world_id": 1,
   "code": "1-12",
   "name": "benefit of the doubt",
-  "mechanics": ["lying_labels"],
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
@@ -13,12 +13,12 @@
   "par": 5,
   "fake_praise": true,
   "slam_at": 6,
-  "hint": "exactly one label lies.",
+  "hint": "one size lies. the rest are honest.",
   "pieces": [
-    { "shape": "cube", "label": "0", "weight": 8 },
-    { "shape": "wedge", "label": "3", "weight": 3 },
-    { "shape": "feather", "label": "1", "weight": 1 },
-    { "shape": "block", "label": "5", "weight": 5 },
-    { "shape": "tall", "label": "9", "weight": 9 }
+    { "shape": "ball", "weight": 1 },
+    { "shape": "pebble", "weight": 8 },
+    { "shape": "block", "weight": 7 },
+    { "shape": "ring", "weight": 3 },
+    { "shape": "crate", "weight": 5 }
   ]
 }

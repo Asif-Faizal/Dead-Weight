@@ -1,22 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w06_l03",
   "world_id": 6,
   "code": "6-03",
-  "name": "office party",
-  "mechanics": ["grows", "crooked"],
+  "name": "awkward silence",
+  "mechanics": ["grows", "twins"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 5,
-  "lean": 2,
   "pieces": [
-    { "shape": "pebble", "label": "3", "weight": 3 },
-    { "shape": "ball", "label": "6", "weight": 6 },
-    { "shape": "tall", "label": "1", "weight": 1 },
-    { "shape": "block", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "shape": "slab", "label": "2", "weight": 2 }
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "block", "weight": 1, "trick": "grows", "max": 5 },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "cube", "weight": 1 }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l08",
   "world_id": 3,
   "code": "3-08",
   "name": "big boned",
-  "mechanics": ["lying_labels", "grows"],
+  "mechanics": ["lying_sizes", "grows"],
   "objective": {
     "type": "balance",
     "hold": 3
@@ -13,10 +13,10 @@
   "par": 5,
   "fake_praise": true,
   "pieces": [
-    { "shape": "feather", "label": "2", "weight": 2, "trick": "grows", "max": 4 },
-    { "shape": "wedge", "label": "4", "weight": 3 },
-    { "shape": "slab", "label": "6", "weight": 7 },
-    { "shape": "ring", "label": "4", "weight": 2 },
-    { "shape": "block", "label": "8", "weight": 1 }
+    { "shape": "crate", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "tall", "weight": 1 },
+    { "shape": "wedge", "weight": 2 },
+    { "shape": "feather", "weight": 7 },
+    { "shape": "ball", "weight": 3 }
   ]
 }

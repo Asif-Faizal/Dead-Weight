@@ -1,20 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w05_l02",
   "world_id": 5,
   "code": "5-02",
-  "name": "slight lean",
-  "mechanics": ["crooked"],
+  "name": "character building",
+  "mechanics": ["lying_sizes", "crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 3,
-  "lean": 1,
+  "lean": 2,
   "pieces": [
-    { "shape": "ring", "label": "4", "weight": 4 },
-    { "shape": "slab", "label": "2", "weight": 2 },
-    { "shape": "crate", "label": "3", "weight": 3 }
+    { "shape": "cube", "weight": 2 },
+    { "shape": "pebble", "weight": 5 },
+    { "shape": "block", "weight": 1 }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w05_l09",
   "world_id": 5,
   "code": "5-09",
   "name": "scenic route",
-  "mechanics": ["lying_labels", "crooked"],
+  "mechanics": ["lying_sizes", "crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
@@ -13,10 +13,10 @@
   "par": 5,
   "lean": 2,
   "pieces": [
-    { "shape": "crate", "label": "?", "weight": 5 },
-    { "shape": "tall", "label": "?", "weight": 4 },
-    { "shape": "cube", "label": "?", "weight": 1 },
-    { "shape": "block", "label": "?", "weight": 2 },
-    { "shape": "slab", "label": "?", "weight": 6 }
+    { "shape": "tall", "weight": 2 },
+    { "shape": "ring", "weight": 4 },
+    { "shape": "crate", "weight": 5 },
+    { "shape": "ball", "weight": 1 },
+    { "shape": "slab", "weight": 6 }
   ]
 }

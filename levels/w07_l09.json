@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w07_l09",
   "world_id": 7,
   "code": "7-09",
   "name": "spite",
-  "mechanics": ["twins", "crooked", "switches"],
+  "mechanics": ["lying_sizes", "twins", "crooked", "switches"],
   "objective": {
     "type": "balance",
     "hold": 3
@@ -13,11 +13,12 @@
   "par": 5,
   "lean": 3,
   "switches": true,
+  "hint": "keep the twins together.",
   "pieces": [
-    { "shape": "tall", "label": "4", "weight": 4 },
-    { "shape": "wedge", "label": "3", "weight": 3 },
-    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" },
-    { "shape": "feather", "label": "6", "weight": 6 },
-    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" }
+    { "shape": "cube", "weight": 3 },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "tall", "weight": 6 },
+    { "shape": "block", "weight": 2 }
   ]
 }

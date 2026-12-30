@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l12",
   "world_id": 3,
   "code": "3-12",
   "name": "elastic waistband",
-  "mechanics": ["lying_labels", "grows"],
+  "mechanics": ["lying_sizes", "grows"],
   "objective": {
     "type": "balance",
     "hold": 3
@@ -14,11 +14,11 @@
   "fake_praise": true,
   "slam_at": 6,
   "pieces": [
-    { "shape": "cube", "label": "6", "weight": 5 },
-    { "shape": "feather", "label": "3", "weight": 7 },
-    { "shape": "ball", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "shape": "ring", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
-    { "shape": "crate", "label": "5", "weight": 1 },
-    { "shape": "block", "label": "1", "weight": 6 }
+    { "shape": "block", "weight": 1 },
+    { "shape": "tall", "weight": 7 },
+    { "shape": "crate", "weight": 5 },
+    { "shape": "pebble", "weight": 4 },
+    { "shape": "cube", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "ring", "weight": 1, "trick": "grows", "max": 3 }
   ]
 }

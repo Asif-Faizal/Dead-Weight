@@ -1,24 +1,25 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w04_l11",
   "world_id": 4,
   "code": "4-11",
   "name": "wedding seating",
-  "mechanics": ["twins"],
+  "mechanics": ["lying_sizes", "twins"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 7,
   "slam_at": 6,
+  "hint": "the tall one and the crate go together.",
   "pieces": [
-    { "label": "5", "weight": 5, "trick": "twin", "pair": "a" },
-    { "shape": "crate", "label": "2", "weight": 2 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" },
-    { "label": "5", "weight": 5, "trick": "twin", "pair": "a" },
-    { "shape": "wedge", "label": "3", "weight": 3 },
-    { "shape": "cube", "label": "7", "weight": 7 }
+    { "shape": "tall", "weight": 7 },
+    { "shape": "feather", "weight": 3 },
+    { "weight": 5, "trick": "twin", "pair": "a" },
+    { "weight": 3, "trick": "twin", "pair": "b" },
+    { "weight": 5, "trick": "twin", "pair": "a" },
+    { "shape": "crate", "weight": 2 },
+    { "weight": 3, "trick": "twin", "pair": "b" }
   ]
 }

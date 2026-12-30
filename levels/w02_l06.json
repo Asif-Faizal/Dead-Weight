@@ -1,21 +1,23 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l06",
   "world_id": 2,
   "code": "2-06",
-  "name": "copy, paste",
-  "mechanics": ["lying_labels"],
+  "name": "opposite week",
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 5,
+  "fake_praise": true,
+  "hint": "the bigger, the lighter.",
   "pieces": [
-    { "shape": "ring", "label": "4", "weight": 5 },
-    { "shape": "cube", "label": "4", "weight": 3 },
-    { "shape": "slab", "label": "4", "weight": 7 },
-    { "shape": "pebble", "label": "4", "weight": 1 },
-    { "shape": "block", "label": "4", "weight": 4 }
+    { "shape": "cube", "weight": 7 },
+    { "shape": "ring", "weight": 4 },
+    { "shape": "pebble", "weight": 8 },
+    { "shape": "ball", "weight": 6 },
+    { "shape": "crate", "weight": 1 }
   ]
 }

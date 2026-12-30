@@ -1,21 +1,22 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w04_l04",
   "world_id": 4,
   "code": "4-04",
-  "name": "separation anxiety",
-  "mechanics": ["lying_labels", "twins"],
+  "name": "couples therapy",
+  "mechanics": ["twins"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 5,
+  "hint": "keep the twins apart.",
   "pieces": [
-    { "shape": "feather", "label": "7", "weight": 2 },
-    { "shape": "slab", "label": "1", "weight": 1 },
-    { "shape": "tall", "label": "2", "weight": 7 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" }
+    { "shape": "ring", "weight": 3 },
+    { "weight": 4, "trick": "twin", "pair": "a" },
+    { "shape": "ball", "weight": 1 },
+    { "weight": 4, "trick": "twin", "pair": "a" },
+    { "shape": "feather", "weight": 2 }
   ]
 }

@@ -1,20 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l04",
   "world_id": 2,
   "code": "2-04",
   "name": "no comment",
-  "mechanics": ["lying_labels"],
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 4,
   "pieces": [
-    { "shape": "tall", "label": "?", "weight": 6 },
-    { "shape": "feather", "label": "?", "weight": 1 },
-    { "shape": "crate", "label": "?", "weight": 2 },
-    { "shape": "pebble", "label": "?", "weight": 3 }
+    { "shape": "cube", "weight": 2 },
+    { "shape": "feather", "weight": 6 },
+    { "shape": "wedge", "weight": 1 },
+    { "shape": "block", "weight": 3 }
   ]
 }

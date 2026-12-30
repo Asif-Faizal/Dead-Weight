@@ -1,24 +1,25 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w06_l11",
   "world_id": 6,
   "code": "6-11",
   "name": "after hours",
-  "mechanics": ["grows", "twins", "crooked"],
+  "mechanics": ["lying_sizes", "grows", "twins", "crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 8,
+  "par": 7,
   "lean": 2,
   "slam_at": 6,
+  "hint": "try the twins apart.",
   "pieces": [
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "shape": "feather", "label": "7", "weight": 7 },
-    { "shape": "ring", "label": "4", "weight": 4 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "shape": "pebble", "label": "5", "weight": 5 },
-    { "shape": "wedge", "label": "2", "weight": 2, "trick": "grows", "max": 3 }
+    { "shape": "pebble", "weight": 7 },
+    { "shape": "cube", "weight": 1 },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "slab", "weight": 1, "trick": "grows", "max": 4 },
+    { "shape": "ball", "weight": 3 },
+    { "weight": 2, "trick": "twin", "pair": "a" }
   ]
 }

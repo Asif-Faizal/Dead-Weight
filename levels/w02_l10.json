@@ -1,24 +1,23 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l10",
   "world_id": 2,
   "code": "2-10",
-  "name": "modest, by one",
-  "mechanics": ["lying_labels"],
+  "name": "the understudy",
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 6,
+  "par": 5,
   "slam_at": 6,
-  "hint": "every label is 1 too low.",
+  "hint": "the heaviest is worth all the others together.",
   "pieces": [
-    { "shape": "pebble", "label": "2", "weight": 3 },
-    { "shape": "wedge", "label": "3", "weight": 4 },
-    { "shape": "tall", "label": "7", "weight": 8 },
-    { "shape": "block", "label": "4", "weight": 5 },
-    { "shape": "ring", "label": "0", "weight": 1 },
-    { "shape": "feather", "label": "6", "weight": 7 }
+    { "shape": "slab", "weight": 3 },
+    { "shape": "pebble", "weight": 10 },
+    { "shape": "ball", "weight": 4 },
+    { "shape": "cube", "weight": 1 },
+    { "shape": "feather", "weight": 2 }
   ]
 }

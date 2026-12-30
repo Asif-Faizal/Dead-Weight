@@ -1,24 +1,23 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w08_l08",
   "world_id": 8,
   "code": "8-08",
   "name": "worst of both",
-  "mechanics": ["lying_labels", "grows", "crooked", "switches"],
+  "mechanics": ["lying_sizes", "grows", "crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 6,
+  "par": 5,
   "lean": 2,
-  "switches": true,
+  "hint": "try the small cube and the big block on the same side.",
   "pieces": [
-    { "shape": "tall", "label": "3", "weight": 7 },
-    { "shape": "block", "label": "2", "weight": 6 },
-    { "shape": "slab", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "shape": "crate", "label": "0", "weight": 5 },
-    { "shape": "feather", "label": "4", "weight": 1 },
-    { "shape": "wedge", "label": "2", "weight": 2, "trick": "grows", "max": 3 }
+    { "shape": "cube", "weight": 4 },
+    { "shape": "wedge", "weight": 2 },
+    { "shape": "tall", "weight": 1, "trick": "grows", "max": 4 },
+    { "shape": "ring", "weight": 2, "trick": "grows", "max": 4 },
+    { "shape": "block", "weight": 1 }
   ]
 }

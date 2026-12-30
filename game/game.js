@@ -4,9 +4,11 @@ const cv = $('c'), cx = cv.getContext('2d');
 
 /* ---------- saved things ---------- */
 const KEY = 'deadweight-proto-2';
-const fresh = () => ({ stars: {}, tips: 3, best: {}, clears: 0, set: {} });
+const fresh = () => ({ stars: {}, tips: 3, best: {}, clears: 0, set: {}, levels: 2 });
+const NOTCH = 10;   // notches on each side of the seesaw
 let save = fresh();
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
+if (save.levels !== 2) { save.stars = {}; save.levels = 2; }   // stars from the numbered levels don't fit the new ones
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 const opt = Object.assign({ strength: 1, slams: 3, slamAt: 0, hold: 0, show: 0, amount: 1, heavy: 0, pace: 1 }, save.set);
 const addTips = n => { save.tips = Math.max(0, Math.min(9, save.tips + n)); store(); };
@@ -110,7 +112,9 @@ const pileTop = () => Math.max(0, ...ps.filter(p => p.on === 't' && p !== drag?.
 const LINE = 14, room = () => floor - gy - LINE;   // the endless top line sits just under the seesaw
 
 let seq = 0;
-const mk = (d, i) => ({ d, i, lk: LOOK[d.look], on: 't', px: null, x: 180, y: 0, seq: ++seq });
+// A growing piece looks as big as it is heavy right now.
+const fit = p => { if (p.d.kind === 'grows') { const b = LOOK[p.d.look], k = .8 + .4 * (st.g[p.i] - 1) / (p.d.max - 1); p.lk = { ...b, w: b.w * k, h: b.h * k }; } return p; };
+const mk = (d, i) => fit({ d, i, lk: LOOK[d.look], on: 't', px: null, x: 180, y: 0, seq: ++seq });
 
 async function startLevel(n, askBet = true) {
   const r = await getLevel(ids[n]);
@@ -172,6 +176,7 @@ function endRun() {
 function target() {
   const d = diff(lv, st), both = has(st, 'L') && has(st, 'R'), none = !has(st, 'L') && !has(st, 'R');
   if (!d) return 0;
+  if (mode === 'level') return -Math.sign(d) * (opt.amount ? Math.min(14, 1.5 + Math.abs(d) * 1.25) : 6);   // even one piece alone shows its weight
   const m = both || none ? (opt.amount ? Math.min(13, 2 + Math.abs(d) * 2.4) : 6) : 6;
   return -Math.sign(d) * m;   // positive angle tips right
 }
@@ -180,16 +185,16 @@ function afterMove(oldDir) {
   const d = diff(lv, st);
   if (Math.sign(d) !== oldDir && d) later(() => { if (!busy) feel('lean'); }, 130);
   if (mode === 'level' && !has(st, 't')) {
-    if (d === 0) say('level.'); else if (Math.abs(d) === 1) say('off by 1. one.'); else say('not level.');
+    if (d === 0) say('level.'); else if (Math.abs(d) === 1) say('one notch off. one.'); else say('not level.');
   } else if (mode === 'level' && d === 0 && has(st, 'L') && has(st, 'R')) say('level. now use the rest.');
   else if (mode === 'endless') { if (d === 0 && has(st, 'L') && has(st, 'R')) say('hold it.'); }
 }
 function takeUp(p, x, y) {
   if (locked[p.i]) { say('that one stays.'); feel('tick'); return; }
   const dir = Math.sign(diff(lv, st)), was = st.side[p.i];
-  lift(lv, st, p.i); p.on = 't'; p.in = null;
+  lift(lv, st, p.i); fit(p); p.on = 't'; p.in = null;
   drag = { p, x, y, dir, was };
-  if (p.d.kind === 'grows') feel('grow'); else if (opt.heavy) buzz([[12 + 14 * p.d.w, 90 + 22 * p.d.w, 0]]); else feel('lift');
+  if (p.d.kind === 'grows') { feel('grow'); say(st.g[p.i] === 1 ? 'back to its lightest.' : st.g[p.i] === p.d.max ? 'as heavy as it gets.' : 'it got heavier.'); } else if (opt.heavy) buzz([[12 + 14 * p.d.w, 90 + 22 * p.d.w, 0]]); else feel('lift');
   settle(); hold = 0; lastTick = 0;
 }
 function putDown(p, to) {
@@ -200,16 +205,17 @@ function putDown(p, to) {
   if (r.slam) return doSlam(p, r.diff, to);
   p.on = to; p.in = null; if (to === 't') p.px = null;
   const twins = p.d.kind === 'twin' && to !== 't' && weight(lv, st, p.i) > 0 && !wt;
-  feel(twins ? 'twins' : 'place'); if (twins) later(() => say('oh. they\'re close.'), 60);
+  feel(twins ? 'twins' : 'place'); if (twins) later(() => say('together, they weigh something.'), 60);
+  else if (p.d.kind === 'twin' && to !== 't') later(() => say('on its own, it weighs nothing.'), 60);
   afterMove(dir); if (to === 't' && was !== 't') overLine();
 }
 const SLAMMED = ['bold.', 'the big one, was it.', 'it slipped. sure.', 'interesting. not smart.'];
 function doSlam(p, d, to) {
   slams++; busy = 1; hold = 0; feel('slam'); shake = 1; slamDir = -Math.sign(d); p.on = to; p.in = null; settle(); hud();
   const out = mode === 'level' && opt.slams && slams >= opt.slams;
-  say(out ? `off by ${Math.abs(d)}. from the top.` : mode === 'endless' ? 'too heavy. one more piece.' : SLAMMED[(slams - 1) % 4]);
+  say(out ? 'too far off. from the top.' : mode === 'endless' ? 'too heavy. one more piece.' : SLAMMED[(slams - 1) % 4]);
   later(() => {
-    if (out) { if (bet) lostBet(); const n = no; startLevel(n, false); say(`off by ${Math.abs(d)}. again.`); return; }
+    if (out) { if (bet) lostBet(); const n = no; startLevel(n, false); say('again.'); return; }
     p.on = 't'; p.in = null; p.px = null; p.want = 150; slamDir = 0; busy = 0; settle();
     if (lv.flips) { for (const k in locked) { locked[k] = locked[k] === 'L' ? 'R' : 'L'; st.side[k] = locked[k]; ps[k].on = locked[k]; ps[k].in = null; } settle(); later(() => { feel('flip'); say('it was not like this.'); }, 250); }
     if (mode === 'endless' && !overLine()) addPile(1);
@@ -248,17 +254,17 @@ function openTips() {
   if (busy || done || mode !== 'level') return;
   if (pick) { pick = null; say('never mind.'); return; }
   const b = (a, c, t) => `<button data-a="${a}" ${save.tips < c ? 'disabled' : ''}>${c} · ${t}</button>`;
-  card(`<h2>${save.tips} tip${save.tips === 1 ? '' : 's'}</h2><p>Tips never lie.</p><div class="row">${b('tip1', 1, 'which of two is heavier')}${b('tip2', 2, 'one real weight')}${b('tip3', 3, 'place one for me')}</div><div class="row"><button data-a="close">close</button></div>`);
+  card(`<h2>${save.tips} tip${save.tips === 1 ? '' : 's'}</h2><p>Tips never lie.</p><div class="row">${b('tip1', 1, 'which of two is heavier')}${b('tip2', 2, 'mark one with its weight')}${b('tip3', 3, 'place one for me')}</div><div class="row"><button data-a="close">close</button></div>`);
 }
-const NAME = { block: 'big block', feather: 'flat one', ball: 'ball' };
+const NAME = { block: 'big block', feather: 'black slab', slab: 'white slab', tall: 'tall one', cube: 'small cube' };
 const nm = p => 'the ' + (p.d.kind === 'twin' ? 'twin' : NAME[p.d.look] || p.d.look);
 function truth(p) {
-  if (p.d.kind === 'grows') return `${nm(p)} is ${st.g[p.i]} now. lift it and it gains 1. after ${p.d.max} it starts again.`;
-  if (p.d.kind === 'twin') return `each twin is ${p.d.w}, but only on the same side as the other.`;
-  return `${nm(p)} is really ${p.d.w}.`;
+  if (p.d.kind === 'grows') return 'its dots are its weight. one more each lift, then back to one.';
+  if (p.d.kind === 'twin') return 'marked. each twin weighs that, but only together.';
+  return 'marked. one dot is one notch.';
 }
 function choose(p) {
-  if (pick.n === 2) { addTips(-2); p.known = 1; pick = null; say(truth(p)); feel('tick'); hud(); return; }
+  if (pick.n === 2) { addTips(-2); p.known = 1; if (p.d.pair) ps.forEach(q => { if (q.d.pair === p.d.pair) q.known = 1; }); pick = null; say(truth(p)); feel('tick'); hud(); return; }
   if (pick.a === p) return;
   if (!pick.a) { pick.a = p; feel('tick'); say(nm(p) + ' against...'); return; }
   const v = q => q.d.kind === 'grows' ? st.g[q.i] : q.d.kind === 'twin' ? weight(lv, st, q.i) : q.d.w;
@@ -298,7 +304,7 @@ async function worldPage() {
   $('levels').innerHTML = ls.map((r, i) => `<button data-l="${first + i}"><i>${i + 1}</i><span>${r.error ? 'refused' : plain(r.level.name)}</span><span>${'★'.repeat(save.stars[w.levels[i]] || 0)}</span></button>`).join('');
 }
 const RULES = [['slams', 'slams allowed', { 3: '3', 5: '5', 0: 'no limit' }], ['slamAt', 'slams when off by', { 0: 'as the level says', 4: '4', 7: '7' }], ['hold', 'hold level for', { 0: 'as the level says', 1: '1 s', 2: '2 s' }],
-  ['amount', 'lean shows how much', { 1: 'yes', 0: 'no' }], ['show', 'show real weights', { 0: 'no', 1: 'yes' }], ['heavy', 'heavier pieces buzz more', { 0: 'no', 1: 'yes' }], ['pace', 'endless drops', { 1: 'normal', 1.4: 'slower', .7: 'faster' }]];
+  ['amount', 'notches show how far off', { 1: 'yes', 0: 'no' }], ['show', 'show weights as dots', { 0: 'no', 1: 'yes' }], ['heavy', 'heavier pieces buzz more', { 0: 'no', 1: 'yes' }], ['pace', 'endless drops', { 1: 'normal', 1.4: 'slower', .7: 'faster' }]];
 function lab() {
   $('vibnote').textContent = window.Phone ? (window.Phone.can() ? 'Tap a name to feel it.' : 'This phone says it has no vibration motor.') : navigator.vibrate ? 'Tap a name to feel it. The Android app gives finer haptics than a browser.' : 'This browser can\'t vibrate. Use the Android app to test haptics.';
   $('strength').innerHTML = [[0, 'off'], [.6, 'soft'], [1, 'normal'], [1.6, 'strong']].map(([v, t]) => `<button data-o="strength" data-v="${v}" class="${opt.strength === v ? 'on' : ''}">${t}</button>`).join('');
@@ -348,16 +354,31 @@ cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 /* ---------- drawing ---------- */
 function shape(p, x, y, k = 1, a = 1) {
   const l = p.lk, w = l.w * k, h = l.h * k;
-  cx.globalAlpha = a; cx.fillStyle = l.f; cx.strokeStyle = l.s || l.f; cx.lineWidth = 2; cx.beginPath();
+  const twin = p.d.kind === 'twin', awake = twin && p.on !== 't' && weight(lv, st, p.i) > 0;   // twins light up when they count
+  cx.globalAlpha = a; cx.fillStyle = awake ? '#fff' : twin ? '#000' : l.f; if (twin && !awake) cx.setLineDash([5, 4]); cx.strokeStyle = l.s || l.f; cx.lineWidth = 2; cx.beginPath();
   if (l.r) cx.arc(x, y, w / 2 - 1, 0, 7); else if (l.tri) { cx.moveTo(x, y - h / 2); cx.lineTo(x + w / 2, y + h / 2); cx.lineTo(x - w / 2, y + h / 2); cx.closePath(); } else cx.rect(x - w / 2 + 1, y - h / 2 + 1, w - 2, h - 2);
-  cx.fill(); if (l.s) cx.stroke();
-  if (l.stripe) { cx.fillStyle = '#fff'; for (let k = 0; k < l.stripe; k++) cx.fillRect(x - w / 2, y + h / 2 - 9 - k * 7, w, 4); }
+  cx.fill(); if (l.s) cx.stroke(); cx.setLineDash([]);
+  if (l.stripe) { cx.fillStyle = awake ? '#000' : '#fff'; for (let k = 0; k < l.stripe; k++) cx.fillRect(x - w / 2, y + h / 2 - 9 - k * 7, w, 4); }
   cx.fillStyle = l.c; cx.font = '500 15px "Space Grotesk",sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-  const real = opt.show || p.known, t = real && lv ? '=' + (p.d.kind === 'grows' ? st.g[p.i] : p.d.w) : p.d.label;
-  cx.fillText(t, x, y + (l.tri ? 8 : l.stripe ? -2 - l.stripe * 2 : 1));
+  if (p.d.label) cx.fillText(p.d.label, x, y + 1);   // only endless pieces have numbers
+  else if (p.d.kind === 'grows') dots(x, y + (l.tri ? 8 : 0), w, st.g[p.i], p.d.max, l.c);
+  else if (opt.show || p.known) dots(x, y + (l.tri ? 8 : l.stripe ? -2 - l.stripe * 3 : 0), w, p.d.w, p.d.w, awake ? '#000' : l.c);
   if (pick && pick.a === p) { cx.strokeStyle = '#fff'; cx.setLineDash([4, 4]); cx.strokeRect(x - w / 2 - 5, y - h / 2 - 5, w + 10, h + 10); cx.setLineDash([]); }
   if (locked[p.i]) { cx.fillStyle = l.c; cx.fillRect(x - 8, y + h / 2 - 7, 16, 3); }
   cx.globalAlpha = 1;
+}
+// One dot is one notch. Hollow dots are weight a growing piece can still gain.
+function dots(x, y, w, full, all, color) {
+  const cols = Math.min(all, 5, Math.max(3, Math.floor((w - 8) / 8))), rows = Math.ceil(all / cols); cx.fillStyle = cx.strokeStyle = color; cx.lineWidth = 1;
+  for (let i = 0; i < all; i++) { const r = Math.floor(i / cols), n = r === rows - 1 ? all - r * cols : cols; cx.beginPath(); cx.arc(x + (i % cols - (n - 1) / 2) * 8, y + (r - (rows - 1) / 2) * 8, i < full ? 2.8 : 2.2, 0, 7); if (i < full) cx.fill(); else cx.stroke(); }
+}
+// How far off the seesaw is, one notch per unit of weight. The tall notch is where it slams.
+function notches() {
+  const d = diff(lv, st), limit = opt.slamAt || lv.slamAt;
+  for (const s of [-1, 1]) for (let i = 1; i <= NOTCH; i++) {
+    const lit = Math.sign(d) === -s && Math.abs(d) >= i, h = i === limit ? 18 : 9;
+    cx.fillStyle = lit ? '#fff' : '#3a3a40'; cx.fillRect(180 + s * (24 + i * 13) - (lit ? 3 : 1.5), gy - 5 - h, lit ? 6 : 3, h);
+  }
 }
 let last = performance.now();
 function frame(now) {
@@ -375,7 +396,7 @@ function frame(now) {
   const need = (mode === 'level' && opt.hold) || lv.hold, ok = !busy && !done && !drag && (mode === 'level' ? solved(lv, st) : has(st, 'L') && has(st, 'R') && diff(lv, st) === 0);
   if (ok && Math.abs(ang) < 1.2) {
     hold += dt; const t = Math.floor(hold);
-    if (t > lastTick && t < need) { lastTick = t; feel('tick'); if (mode === 'level') say(lv.fake && t === need - 1 && !faked ? (faked = 1, 'well done.') : 'level. ' + t + '...'); }
+    if (t > lastTick && t < need) { lastTick = t; feel('tick'); if (mode === 'level') say(lv.fake && t === need - 1 && !faked ? (faked = 1, 'well done.') : 'level' + '.'.repeat(t)); }
     if (hold >= need) { if (mode === 'level') { say('fine.'); finish(); } else endlessClear(); }
   }
 
@@ -388,6 +409,7 @@ function frame(now) {
     cx.strokeStyle = near ? '#fff' : '#8C8C94'; cx.lineWidth = near ? 3 : 2; cx.setLineDash([8, 6]); cx.beginPath(); cx.moveTo(0, gy + LINE); cx.lineTo(360, gy + LINE); cx.stroke(); cx.setLineDash([]);
   }
   cx.fillStyle = '#8C8C94'; cx.beginPath(); cx.moveTo(180, by); cx.lineTo(202, gy); cx.lineTo(158, gy); cx.fill();
+  if (mode === 'level' && opt.amount) notches();
   cx.save(); cx.translate(180, by); cx.rotate(ang * Math.PI / 180); cx.translate(-180, -by);
   cx.fillStyle = '#fff'; cx.fillRect(28, by - 4, 304, 7);
   if (hold > 0 && !busy) { cx.fillStyle = '#8C8C94'; const w = 304 * Math.min(1, hold / need); cx.fillRect(180 - w / 2, by + 6, w, 3); }

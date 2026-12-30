@@ -1,8 +1,8 @@
 # Dead Weight
 
-An offline puzzle game by ragebait labs. Get every piece on the seesaw and keep it level for three seconds. Sizes and labels lie. The seesaw never does.
+An offline puzzle game by ragebait labs. Get every piece on the seesaw and keep it level for three seconds. Sizes lie. The seesaw never does.
 
-This is a test version (0.2.1) for trying out the mechanics: 96 levels in 8 worlds, an endless mode where weights keep dropping faster, tips, stars and haptics.
+This is a test version (0.3.0) for trying out the mechanics: 96 levels in 8 worlds, an endless mode where weights keep dropping faster, tips, stars and haptics.
 
 ## Folders
 

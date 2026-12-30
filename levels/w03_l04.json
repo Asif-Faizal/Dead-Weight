@@ -1,20 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l04",
   "world_id": 3,
   "code": "3-04",
-  "name": "holiday weight",
-  "mechanics": ["lying_labels", "grows"],
+  "name": "putting on weight",
+  "mechanics": ["lying_sizes", "grows"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 5,
+  "par": 4,
   "pieces": [
-    { "shape": "ball", "label": "4", "weight": 2 },
-    { "shape": "wedge", "label": "1", "weight": 1 },
-    { "shape": "crate", "label": "6", "weight": 6 },
-    { "shape": "block", "label": "1", "weight": 1, "trick": "grows", "max": 4 }
+    { "shape": "crate", "weight": 3 },
+    { "shape": "ball", "weight": 4 },
+    { "shape": "block", "weight": 5 },
+    { "shape": "pebble", "weight": 1, "trick": "grows", "max": 4 }
   ]
 }

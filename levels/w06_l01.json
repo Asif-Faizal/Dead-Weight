@@ -1,20 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w06_l01",
   "world_id": 6,
   "code": "6-01",
   "name": "introductions",
-  "mechanics": ["grows", "twins"],
+  "mechanics": ["grows", "crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 6,
+  "par": 3,
+  "lean": 1,
   "pieces": [
-    { "shape": "wedge", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "shape": "cube", "label": "5", "weight": 5 }
+    { "shape": "cube", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "pebble", "weight": 1 },
+    { "shape": "ring", "weight": 3 }
   ]
 }

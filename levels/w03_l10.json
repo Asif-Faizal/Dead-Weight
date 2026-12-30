@@ -1,21 +1,22 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l10",
   "world_id": 3,
   "code": "3-10",
   "name": "it was the scale",
-  "mechanics": ["lying_labels", "grows"],
+  "mechanics": ["lying_sizes", "grows"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 7,
+  "par": 5,
+  "hint": "the ball is the heaviest.",
   "pieces": [
-    { "shape": "wedge", "label": "?", "weight": 4 },
-    { "shape": "cube", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
-    { "shape": "pebble", "label": "?", "weight": 3 },
-    { "shape": "ring", "label": "?", "weight": 1 },
-    { "shape": "block", "label": "?", "weight": 6 }
+    { "shape": "block", "weight": 2, "trick": "grows", "max": 5 },
+    { "shape": "feather", "weight": 3 },
+    { "shape": "ball", "weight": 7 },
+    { "shape": "ring", "weight": 2 },
+    { "shape": "wedge", "weight": 1 }
   ]
 }

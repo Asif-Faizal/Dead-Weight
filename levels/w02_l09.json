@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l09",
   "world_id": 2,
   "code": "2-09",
   "name": "nobody is honest",
-  "mechanics": ["lying_labels"],
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 5,
   "pieces": [
-    { "shape": "ball", "label": "3", "weight": 8 },
-    { "shape": "block", "label": "1", "weight": 6 },
-    { "shape": "pebble", "label": "5", "weight": 4 },
-    { "shape": "wedge", "label": "2", "weight": 3 },
-    { "shape": "ring", "label": "3", "weight": 7 }
+    { "shape": "pebble", "weight": 3 },
+    { "shape": "block", "weight": 8 },
+    { "shape": "ball", "weight": 4 },
+    { "shape": "wedge", "weight": 6 },
+    { "shape": "tall", "weight": 5 }
   ]
 }

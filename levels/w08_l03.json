@@ -1,24 +1,22 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w08_l03",
   "world_id": 8,
   "code": "8-03",
-  "name": "fine print",
-  "mechanics": ["lying_labels", "grows", "crooked"],
+  "name": "terms and conditions",
+  "mechanics": ["lying_sizes", "grows", "crooked", "switches"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 8,
-  "lean": 2,
-  "hint": "every label is 1 too low.",
+  "par": 4,
+  "lean": 1,
+  "switches": true,
   "pieces": [
-    { "shape": "tall", "label": "1", "weight": 2 },
-    { "shape": "ring", "label": "4", "weight": 5 },
-    { "shape": "crate", "label": "1", "weight": 2, "trick": "grows", "max": 3 },
-    { "shape": "ball", "label": "6", "weight": 7 },
-    { "shape": "feather", "label": "5", "weight": 6 },
-    { "shape": "cube", "label": "3", "weight": 4 }
+    { "shape": "tall", "weight": 2 },
+    { "shape": "ball", "weight": 3 },
+    { "shape": "ring", "weight": 2, "trick": "grows", "max": 3 },
+    { "shape": "wedge", "weight": 1 }
   ]
 }

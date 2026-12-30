@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w01_l06",
   "world_id": 1,
   "code": "1-06",
   "name": "identity theft",
-  "mechanics": ["lying_labels"],
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 4,
-  "hint": "two labels are swapped.",
+  "hint": "two of them traded weights. the rest are honest.",
   "pieces": [
-    { "shape": "feather", "label": "7", "weight": 1 },
-    { "shape": "ball", "label": "1", "weight": 7 },
-    { "shape": "cube", "label": "4", "weight": 4 },
-    { "shape": "crate", "label": "2", "weight": 2 }
+    { "shape": "ring", "weight": 3 },
+    { "shape": "ball", "weight": 1 },
+    { "shape": "pebble", "weight": 2 },
+    { "shape": "block", "weight": 6 }
   ]
 }

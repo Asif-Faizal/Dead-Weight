@@ -1,28 +1,28 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w08_l12",
   "world_id": 8,
   "code": "8-12",
   "name": "dead weight",
-  "mechanics": ["lying_labels", "grows", "twins", "crooked", "switches"],
+  "mechanics": ["lying_sizes", "grows", "twins", "crooked", "switches"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 10,
+  "par": 9,
   "fake_praise": true,
   "lean": 2,
   "switches": true,
   "slam_at": 6,
+  "hint": "try the twins apart.",
   "pieces": [
-    { "shape": "block", "label": "4", "weight": 7 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "b" },
-    { "shape": "ring", "label": "6", "weight": 5 },
-    { "shape": "slab", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
-    { "label": "5", "weight": 5, "trick": "twin", "pair": "a" },
-    { "label": "5", "weight": 5, "trick": "twin", "pair": "a" },
-    { "shape": "cube", "label": "2", "weight": 4 }
+    { "weight": 2, "trick": "twin", "pair": "b" },
+    { "weight": 5, "trick": "twin", "pair": "a" },
+    { "weight": 5, "trick": "twin", "pair": "a" },
+    { "weight": 2, "trick": "twin", "pair": "b" },
+    { "shape": "pebble", "weight": 6 },
+    { "shape": "tall", "weight": 2 },
+    { "shape": "cube", "weight": 2, "trick": "grows", "max": 3 }
   ]
 }

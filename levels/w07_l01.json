@@ -1,22 +1,22 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w07_l01",
   "world_id": 7,
   "code": "7-01",
-  "name": "it was not like this",
-  "mechanics": ["lying_labels", "crooked", "switches"],
+  "name": "mood swing",
+  "mechanics": ["crooked", "switches"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 4,
-  "lean": 3,
+  "par": 3,
+  "lean": 1,
   "switches": true,
+  "hint": "slam it, and it leans the other way.",
   "pieces": [
-    { "shape": "slab", "label": "2", "weight": 6 },
-    { "shape": "crate", "label": "4", "weight": 2 },
-    { "shape": "ball", "label": "9", "weight": 3 },
-    { "shape": "pebble", "label": "7", "weight": 4 }
+    { "shape": "block", "weight": 4 },
+    { "shape": "crate", "weight": 3 },
+    { "shape": "cube", "weight": 2 }
   ]
 }

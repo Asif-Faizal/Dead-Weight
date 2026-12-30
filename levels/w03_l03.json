@@ -1,20 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l03",
   "world_id": 3,
   "code": "3-03",
-  "name": "just a snack",
+  "name": "holiday weight",
   "mechanics": ["grows"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 7,
+  "par": 5,
   "pieces": [
-    { "shape": "tall", "label": "1", "weight": 1, "trick": "grows", "max": 4 },
-    { "shape": "crate", "label": "2", "weight": 2 },
-    { "shape": "wedge", "label": "6", "weight": 6 },
-    { "shape": "block", "label": "3", "weight": 3 }
+    { "shape": "pebble", "weight": 1 },
+    { "shape": "crate", "weight": 4 },
+    { "shape": "ball", "weight": 2 },
+    { "shape": "wedge", "weight": 1, "trick": "grows", "max": 3 }
   ]
 }

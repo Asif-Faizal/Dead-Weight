@@ -1,21 +1,20 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l01",
   "world_id": 2,
   "code": "2-01",
-  "name": "five suspects",
-  "mechanics": ["lying_labels"],
+  "name": "opposite day",
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 5,
+  "par": 3,
+  "hint": "the bigger, the lighter.",
   "pieces": [
-    { "shape": "block", "label": "1", "weight": 2 },
-    { "shape": "crate", "label": "7", "weight": 4 },
-    { "shape": "ball", "label": "2", "weight": 6 },
-    { "shape": "pebble", "label": "8", "weight": 5 },
-    { "shape": "slab", "label": "9", "weight": 1 }
+    { "shape": "crate", "weight": 1 },
+    { "shape": "pebble", "weight": 5 },
+    { "shape": "cube", "weight": 4 }
   ]
 }

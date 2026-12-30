@@ -1,20 +1,22 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l07",
   "world_id": 3,
   "code": "3-07",
-  "name": "two appetites",
-  "mechanics": ["grows"],
+  "name": "stop picking at it",
+  "mechanics": ["lying_sizes", "grows"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 6,
+  "par": 5,
+  "hint": "the big block and the pebble go together.",
   "pieces": [
-    { "shape": "pebble", "label": "6", "weight": 6 },
-    { "shape": "ball", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "shape": "wedge", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
-    { "shape": "tall", "label": "2", "weight": 2 }
+    { "shape": "ring", "weight": 7 },
+    { "shape": "crate", "weight": 1 },
+    { "shape": "block", "weight": 2 },
+    { "shape": "pebble", "weight": 3 },
+    { "shape": "slab", "weight": 2, "trick": "grows", "max": 3 }
   ]
 }

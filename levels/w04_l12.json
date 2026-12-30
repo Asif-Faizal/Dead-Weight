@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w04_l12",
   "world_id": 4,
   "code": "4-12",
   "name": "irreconcilable",
-  "mechanics": ["lying_labels", "twins"],
+  "mechanics": ["lying_sizes", "twins"],
   "objective": {
     "type": "balance",
     "hold": 3
@@ -14,12 +14,12 @@
   "fake_praise": true,
   "slam_at": 6,
   "pieces": [
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "b" },
-    { "shape": "tall", "label": "6", "weight": 7 },
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "b" },
-    { "shape": "wedge", "label": "1", "weight": 3 },
-    { "shape": "pebble", "label": "3", "weight": 6 },
-    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" },
-    { "label": "4", "weight": 4, "trick": "twin", "pair": "a" }
+    { "shape": "feather", "weight": 3 },
+    { "weight": 3, "trick": "twin", "pair": "b" },
+    { "shape": "ball", "weight": 2 },
+    { "weight": 5, "trick": "twin", "pair": "a" },
+    { "weight": 5, "trick": "twin", "pair": "a" },
+    { "shape": "wedge", "weight": 7 },
+    { "weight": 3, "trick": "twin", "pair": "b" }
   ]
 }

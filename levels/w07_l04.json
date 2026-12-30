@@ -1,22 +1,22 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w07_l04",
   "world_id": 7,
   "code": "7-04",
-  "name": "who touched it",
-  "mechanics": ["lying_labels", "crooked", "switches"],
+  "name": "it was not like this",
+  "mechanics": ["lying_sizes", "crooked", "switches"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 4,
-  "lean": 2,
+  "lean": 3,
   "switches": true,
   "pieces": [
-    { "shape": "feather", "label": "4", "weight": 4 },
-    { "shape": "block", "label": "1", "weight": 6 },
-    { "shape": "cube", "label": "3", "weight": 3 },
-    { "shape": "slab", "label": "6", "weight": 1 }
+    { "shape": "slab", "weight": 6 },
+    { "shape": "crate", "weight": 2 },
+    { "shape": "ball", "weight": 3 },
+    { "shape": "pebble", "weight": 4 }
   ]
 }

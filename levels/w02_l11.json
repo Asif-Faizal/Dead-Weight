@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l11",
   "world_id": 2,
   "code": "2-11",
@@ -12,12 +12,13 @@
   },
   "par": 6,
   "slam_at": 6,
+  "hint": "here, bigger is heavier.",
   "pieces": [
-    { "shape": "wedge", "label": "2", "weight": 2 },
-    { "shape": "slab", "label": "8", "weight": 8 },
-    { "shape": "ring", "label": "9", "weight": 9 },
-    { "shape": "crate", "label": "7", "weight": 7 },
-    { "shape": "ball", "label": "3", "weight": 3 },
-    { "shape": "cube", "label": "1", "weight": 1 }
+    { "shape": "crate", "weight": 8 },
+    { "shape": "pebble", "weight": 1 },
+    { "shape": "block", "weight": 9 },
+    { "shape": "ring", "weight": 7 },
+    { "shape": "ball", "weight": 3 },
+    { "shape": "cube", "weight": 2 }
   ]
 }

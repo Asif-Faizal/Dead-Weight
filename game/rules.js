@@ -1,12 +1,12 @@
 // Dead Weight rules. No drawing in here, so the same code runs in the game and in the tools.
 // Sides: 'L', 'R' or 't' (the pile). diff > 0 means the left side is heavier.
-const SHAPES = ['crate', 'ball', 'block', 'pebble', 'feather', 'slab', 'tall', 'cube', 'wedge', 'ring'];
-const MECHANICS = ['lying_labels', 'grows', 'twins', 'crooked', 'switches'];
+const SHAPES = ['pebble', 'wedge', 'cube', 'ball', 'feather', 'ring', 'slab', 'tall', 'crate', 'block'];   // smallest to biggest
+const MECHANICS = ['lying_sizes', 'grows', 'twins', 'crooked', 'switches'];
 
 // Reads a level file. Returns { error } with a reason, or { level } ready to play.
 function readLevel(f) {
   const bad = error => ({ error });
-  if (!f || f.schema_version !== 1) return bad('schema_version must be 1');
+  if (!f || f.schema_version !== 2) return bad('schema_version must be 2');
   if (!/^w\d\d_l\d\d$/.test(f.level_id)) return bad('level_id must look like w01_l01');
   if (+f.level_id.slice(1, 3) !== f.world_id) return bad('world_id does not match level_id');
   if (!f.name || typeof f.name !== 'string') return bad('name is missing');
@@ -16,15 +16,16 @@ function readLevel(f) {
   const pairs = {}, uses = new Set();
   for (const [i, p] of ps.entries()) {
     const at = `piece ${i + 1}: `;
-    if (typeof p.label !== 'string' || !p.label || p.label.length > 2) return bad(at + 'label must be 1 or 2 characters');
     if (!Number.isInteger(p.weight) || p.weight < 1 || p.weight > 20) return bad(at + 'weight must be a whole number from 1 to 20');
-    if (p.label !== String(p.weight)) uses.add('lying_labels');
+    if ('label' in p) return bad(at + 'levels have no numbers on the pieces, so take label out');
     if (p.trick === 'twin') { const k = p.pair || 'a'; (pairs[k] = pairs[k] || []).push(p.weight); uses.add('twins'); }
     else if (!SHAPES.includes(p.shape)) return bad(at + `unknown shape "${p.shape}"`);
     if (p.trick === 'grows') { uses.add('grows'); if (!Number.isInteger(p.max) || p.max <= p.weight) return bad(at + 'max must be a whole number above weight'); }
     else if (p.trick && p.trick !== 'twin') return bad(at + `unknown trick "${p.trick}"`);
   }
   for (const [k, v] of Object.entries(pairs)) if (v.length !== 2 || v[0] !== v[1]) return bad(`twin pair "${k}" needs exactly two pieces of the same weight`);
+  const plain = ps.filter(p => !p.trick), size = p => SHAPES.indexOf(p.shape);
+  if (plain.some(p => plain.some(q => size(p) > size(q) && p.weight < q.weight))) uses.add('lying_sizes');
   const lean = f.lean || 0, slamAt = f.slam_at ?? 5;
   if (!Number.isInteger(slamAt) || slamAt < 2 || slamAt > 20) return bad('slam_at must be from 2 to 20');
   if (!Number.isInteger(lean) || Math.abs(lean) >= slamAt) return bad('lean must be a whole number smaller than slam_at');
@@ -34,7 +35,7 @@ function readLevel(f) {
   for (const m of list) if (!MECHANICS.includes(m)) return bad(`unknown mechanic "${m}"`); else if (!uses.has(m)) return bad(`"${m}" is listed but nothing in the level uses it`);
   for (const m of uses) if (!list.includes(m)) return bad(`the level uses "${m}" but does not list it`);
   return { level: { id: f.level_id, code: f.code, name: f.name, hint: f.hint, par: f.par, hold: f.objective.hold || 3, fake: !!f.fake_praise, off: lean, flips: !!f.switches, slamAt,
-    pieces: ps.map(p => ({ look: p.trick === 'twin' ? (p.pair === 'b' ? 'twinb' : 'twin') : p.shape, label: p.label, w: p.weight, kind: p.trick, max: p.max, pair: p.trick === 'twin' ? p.pair || 'a' : undefined })) } };
+    pieces: ps.map(p => ({ look: p.trick === 'twin' ? (p.pair === 'b' ? 'twinb' : 'twin') : p.shape, w: p.weight, kind: p.trick, max: p.max, pair: p.trick === 'twin' ? p.pair || 'a' : undefined })) } };
 }
 
 const newState = lv => ({ side: lv.pieces.map(() => 't'), g: lv.pieces.map(p => p.w), off: lv.off || 0 });

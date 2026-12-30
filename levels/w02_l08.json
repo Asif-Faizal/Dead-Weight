@@ -1,21 +1,22 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l08",
   "world_id": 2,
   "code": "2-08",
   "name": "three witnesses",
-  "mechanics": ["lying_labels"],
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 5,
+  "hint": "the pebble is the heaviest.",
   "pieces": [
-    { "shape": "ring", "label": "5", "weight": 5 },
-    { "shape": "cube", "label": "1", "weight": 1 },
-    { "shape": "feather", "label": "?", "weight": 2 },
-    { "shape": "block", "label": "?", "weight": 4 },
-    { "shape": "pebble", "label": "6", "weight": 6 }
+    { "shape": "feather", "weight": 6 },
+    { "shape": "slab", "weight": 5 },
+    { "shape": "cube", "weight": 4 },
+    { "shape": "ring", "weight": 2 },
+    { "shape": "pebble", "weight": 7 }
   ]
 }

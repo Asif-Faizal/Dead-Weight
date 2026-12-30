@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l02",
   "world_id": 3,
   "code": "3-02",
@@ -11,9 +11,10 @@
     "hold": 3
   },
   "par": 4,
+  "hint": "full dots, one more lift, and it starts again.",
   "pieces": [
-    { "shape": "ball", "label": "4", "weight": 4 },
-    { "shape": "block", "label": "1", "weight": 1, "trick": "grows", "max": 4 },
-    { "shape": "ring", "label": "1", "weight": 1 }
+    { "shape": "ball", "weight": 1, "trick": "grows", "max": 3 },
+    { "shape": "crate", "weight": 1 },
+    { "shape": "block", "weight": 2 }
   ]
 }

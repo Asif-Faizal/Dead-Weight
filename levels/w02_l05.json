@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l05",
   "world_id": 2,
   "code": "2-05",
-  "name": "exaggeration",
-  "mechanics": ["lying_labels"],
+  "name": "five suspects",
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 4,
-  "hint": "every label is doubled.",
+  "par": 5,
   "pieces": [
-    { "shape": "slab", "label": "8", "weight": 4 },
-    { "shape": "pebble", "label": "4", "weight": 2 },
-    { "shape": "feather", "label": "6", "weight": 3 },
-    { "shape": "ball", "label": "10", "weight": 5 }
+    { "shape": "block", "weight": 2 },
+    { "shape": "crate", "weight": 4 },
+    { "shape": "ball", "weight": 6 },
+    { "shape": "pebble", "weight": 5 },
+    { "shape": "slab", "weight": 1 }
   ]
 }

@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w05_l03",
   "world_id": 5,
   "code": "5-03",
-  "name": "character building",
+  "name": "the other left",
   "mechanics": ["crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 4,
-  "lean": 2,
+  "lean": -2,
   "pieces": [
-    { "shape": "ball", "label": "3", "weight": 3 },
-    { "shape": "cube", "label": "6", "weight": 6 },
-    { "shape": "slab", "label": "4", "weight": 4 },
-    { "shape": "pebble", "label": "1", "weight": 1 }
+    { "shape": "ball", "weight": 1 },
+    { "shape": "ring", "weight": 2 },
+    { "shape": "crate", "weight": 4 },
+    { "shape": "block", "weight": 5 }
   ]
 }

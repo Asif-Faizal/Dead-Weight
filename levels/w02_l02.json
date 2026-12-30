@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w02_l02",
   "world_id": 2,
   "code": "2-02",
-  "name": "opposite day",
-  "mechanics": ["lying_labels"],
+  "name": "dead ringers",
+  "mechanics": ["lying_sizes"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 4,
-  "hint": "biggest number, smallest weight.",
+  "hint": "all the same weight, except one.",
   "pieces": [
-    { "shape": "block", "label": "1", "weight": 6 },
-    { "shape": "crate", "label": "3", "weight": 2 },
-    { "shape": "wedge", "label": "6", "weight": 1 },
-    { "shape": "slab", "label": "2", "weight": 3 }
+    { "shape": "cube", "weight": 2 },
+    { "shape": "block", "weight": 2 },
+    { "shape": "tall", "weight": 2 },
+    { "shape": "crate", "weight": 6 }
   ]
 }

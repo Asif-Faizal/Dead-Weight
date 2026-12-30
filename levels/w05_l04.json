@@ -1,21 +1,21 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w05_l04",
   "world_id": 5,
   "code": "5-04",
-  "name": "budget furniture",
-  "mechanics": ["lying_labels", "crooked"],
+  "name": "it was like this",
+  "mechanics": ["lying_sizes", "crooked"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 4,
-  "lean": 3,
+  "lean": 2,
   "pieces": [
-    { "shape": "block", "label": "5", "weight": 4 },
-    { "shape": "ball", "label": "2", "weight": 2 },
-    { "shape": "ring", "label": "4", "weight": 5 },
-    { "shape": "wedge", "label": "6", "weight": 6 }
+    { "shape": "block", "weight": 1 },
+    { "shape": "crate", "weight": 3 },
+    { "shape": "ball", "weight": 2 },
+    { "shape": "feather", "weight": 4 }
   ]
 }

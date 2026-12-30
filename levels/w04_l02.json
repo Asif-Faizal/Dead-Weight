@@ -1,10 +1,10 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w04_l02",
   "world_id": 4,
   "code": "4-02",
-  "name": "joined at the hip",
+  "name": "long distance",
   "mechanics": ["twins"],
   "objective": {
     "type": "balance",
@@ -12,9 +12,9 @@
   },
   "par": 4,
   "pieces": [
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "shape": "wedge", "label": "6", "weight": 6 },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "shape": "tall", "label": "2", "weight": 2 }
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "cube", "weight": 1 },
+    { "shape": "block", "weight": 5 }
   ]
 }

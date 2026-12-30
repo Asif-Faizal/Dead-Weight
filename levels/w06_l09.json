@@ -1,22 +1,23 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w06_l09",
   "world_id": 6,
   "code": "6-09",
   "name": "who invited them",
-  "mechanics": ["grows", "twins"],
+  "mechanics": ["lying_sizes", "grows", "twins"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
-  "par": 8,
+  "par": 7,
+  "hint": "try the tall one and the ring on the same side.",
   "pieces": [
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
-    { "label": "3", "weight": 3, "trick": "twin", "pair": "a" },
-    { "shape": "wedge", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "shape": "slab", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "shape": "tall", "label": "6", "weight": 6 },
-    { "shape": "block", "label": "3", "weight": 3 }
+    { "shape": "ball", "weight": 4 },
+    { "weight": 4, "trick": "twin", "pair": "a" },
+    { "shape": "tall", "weight": 6 },
+    { "shape": "cube", "weight": 1, "trick": "grows", "max": 4 },
+    { "shape": "ring", "weight": 1 },
+    { "weight": 4, "trick": "twin", "pair": "a" }
   ]
 }

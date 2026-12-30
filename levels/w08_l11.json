@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w08_l11",
   "world_id": 8,
   "code": "8-11",
   "name": "all of it",
-  "mechanics": ["lying_labels", "grows", "twins", "crooked", "switches"],
+  "mechanics": ["lying_sizes", "grows", "twins", "crooked", "switches"],
   "objective": {
     "type": "balance",
     "hold": 3
@@ -15,11 +15,11 @@
   "switches": true,
   "fake_praise": true,
   "pieces": [
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "label": "2", "weight": 2, "trick": "twin", "pair": "a" },
-    { "shape": "block", "label": "1", "weight": 3 },
-    { "shape": "feather", "label": "0", "weight": 5 },
-    { "shape": "crate", "label": "9", "weight": 1 },
-    { "shape": "pebble", "label": "4", "weight": 2, "trick": "grows", "max": 4 }
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "weight": 2, "trick": "twin", "pair": "a" },
+    { "shape": "block", "weight": 3 },
+    { "shape": "feather", "weight": 5 },
+    { "shape": "crate", "weight": 1 },
+    { "shape": "pebble", "weight": 2, "trick": "grows", "max": 4 }
   ]
 }

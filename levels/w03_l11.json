@@ -1,23 +1,24 @@
 {
-  "schema_version": 1,
-  "content_version": 1,
+  "schema_version": 2,
+  "content_version": 2,
   "level_id": "w03_l11",
   "world_id": 3,
   "code": "3-11",
   "name": "eating for two",
-  "mechanics": ["grows"],
+  "mechanics": ["lying_sizes", "grows"],
   "objective": {
     "type": "balance",
     "hold": 3
   },
   "par": 6,
   "slam_at": 6,
+  "hint": "try the crate and the small cube on the same side.",
   "pieces": [
-    { "shape": "tall", "label": "2", "weight": 2 },
-    { "shape": "cube", "label": "7", "weight": 7 },
-    { "shape": "pebble", "label": "8", "weight": 8 },
-    { "shape": "feather", "label": "1", "weight": 1, "trick": "grows", "max": 3 },
-    { "shape": "wedge", "label": "2", "weight": 2, "trick": "grows", "max": 3 },
-    { "shape": "crate", "label": "6", "weight": 6 }
+    { "shape": "crate", "weight": 7 },
+    { "shape": "tall", "weight": 5 },
+    { "shape": "ball", "weight": 1, "trick": "grows", "max": 4 },
+    { "shape": "feather", "weight": 2 },
+    { "shape": "cube", "weight": 6 },
+    { "shape": "wedge", "weight": 1, "trick": "grows", "max": 5 }
   ]
 }
