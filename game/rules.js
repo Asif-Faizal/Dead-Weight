@@ -19,7 +19,7 @@ function readLevel(f) {
     if (typeof p.label !== 'string' || !p.label || p.label.length > 2) return bad(at + 'label must be 1 or 2 characters');
     if (!Number.isInteger(p.weight) || p.weight < 1 || p.weight > 20) return bad(at + 'weight must be a whole number from 1 to 20');
     if (p.label !== String(p.weight)) uses.add('lying_labels');
-    if (p.trick === 'twin') { (pairs[p.pair || 'a'] ||= []).push(p.weight); uses.add('twins'); }
+    if (p.trick === 'twin') { const k = p.pair || 'a'; (pairs[k] = pairs[k] || []).push(p.weight); uses.add('twins'); }
     else if (!SHAPES.includes(p.shape)) return bad(at + `unknown shape "${p.shape}"`);
     if (p.trick === 'grows') { uses.add('grows'); if (!Number.isInteger(p.max) || p.max <= p.weight) return bad(at + 'max must be a whole number above weight'); }
     else if (p.trick && p.trick !== 'twin') return bad(at + `unknown trick "${p.trick}"`);

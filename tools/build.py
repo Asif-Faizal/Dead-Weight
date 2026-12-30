@@ -4,6 +4,10 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 read = lambda f: open(f, encoding='utf-8').read()
 rules = re.sub(r"\nif \(typeof module.*", "", read('game/rules.js'))
 page = read('game/index.src.html').replace('/*CSS*/', read('game/game.css')).replace('/*RULES*/', rules).replace('/*GAME*/', read('game/game.js'))
+# Phones with an old Android WebView can't read these, and one of them stops the whole script.
+too_new = re.search(r"\?\?=|\|\|=|&&=|\.at\(|\.replaceAll\(|\.findLast|structuredClone|Object\.hasOwn", page)
+if too_new:
+    raise SystemExit('too new for older phones: ' + too_new.group())
 web_fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Syne:wght@700&display=swap">'
 app_fonts = '<style>@font-face{font-family:"Space Grotesk";src:url(SpaceGrotesk-Medium.ttf)}@font-face{font-family:Syne;src:url(Syne-Bold.ttf)}</style>'
 
